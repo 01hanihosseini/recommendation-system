@@ -33,8 +33,10 @@ if __name__ == "__main__":
     for user_id, relevant in sample_users.items():
         seen = set(train.loc[train["userId"] == user_id, "movieId"])
         popular = [movie for movie in popular_ids if movie not in seen]
-        similar = recommend_for_user(movies, train, user_id).index.tolist()
-
+        similar = recommend_for_user(
+            movies, train, user_id, n_neighbors=50, min_votes=10
+            ).index.tolist()
+        
         for model, recommended in [("popularity", popular), ("user_cf", similar)]:
             precision, recall = precision_recall_at_k(recommended, relevant)
             results.append(
