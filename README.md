@@ -7,7 +7,7 @@ built with Python, pandas, scikit-learn, and Streamlit.
 
 - Popularity: ranks movies by weighted rating
 - Content-based: finds movies with similar genres
-- Hybrid: breaks similarity ties with weighted rating
+- Hybrid: blends collaborative and popularity scores; breaks genre-similarity ties by rating
 - Collaborative filtering: recommends from similar users' ratings
 
 ## Results
@@ -19,6 +19,7 @@ CF settings (50 neighbors, min 10 votes) were chosen on the validation split.
 |---|---|---|
 | Popularity | 0.094 | 0.074 |
 | User-based CF | 0.110 | 0.119 |
+| Hybrid (alpha = 0.5) | 0.122 | 0.129 |
 
 ## Limitations
 

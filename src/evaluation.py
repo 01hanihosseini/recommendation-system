@@ -6,6 +6,7 @@ import pandas as pd
 
 from collaborative import recommend_for_user
 from popularity import get_top_movies
+from hybrid import recommend_hybrid_for_user
 
 
 def precision_recall_at_k(
@@ -71,3 +72,20 @@ if __name__ == "__main__":
     for name, model in [("popularity", popular), ("user_cf", user_cf)]:
         precision, recall = evaluate(model, test)
         print(f"test: {name:<10} {precision=:.3f} {recall=:.3f}")
+
+
+    def hybrid(data: pd.DataFrame, alpha: float):
+        return lambda user: recommend_hybrid_for_user(
+            movies, data, user, alpha=alpha
+        ).index.tolist()
+
+    scores = {
+        alpha: evaluate(hybrid(train, alpha), validation)[0]
+        for alpha in [0.0, 0.25, 0.5, 0.75, 1.0]
+    }
+    for alpha, score in scores.items():
+        print(f"validation: {alpha=} precision={score:.3f}")
+
+    best_alpha = max(scores, key=scores.get)
+    precision, recall = evaluate(hybrid(train_full, best_alpha), test)
+    print(f"test: hybrid {best_alpha=} {precision=:.3f} {recall=:.3f}")

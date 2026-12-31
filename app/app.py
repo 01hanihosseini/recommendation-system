@@ -9,8 +9,8 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from collaborative import recommend_for_user
-from hybrid import recommend_hybrid
+
+from hybrid import recommend_hybrid, recommend_hybrid_for_user
 from popularity import get_top_movies
 
 
@@ -36,10 +36,8 @@ with similar_tab:
 
 with user_tab:
     user_id = st.number_input("User ID", min_value=1, max_value=610, value=1)
-    result = recommend_for_user(
-        movies, ratings, int(user_id), n_neighbors=50, min_votes=10
-    )
-    st.dataframe(result[["title", "genres", "predicted_rating"]], hide_index=True)
+    result = recommend_hybrid_for_user(movies, ratings, int(user_id))
+    st.dataframe(result[["title", "genres", "score"]], hide_index=True)
 
 with popular_tab:
     result = get_top_movies(movies, ratings)
