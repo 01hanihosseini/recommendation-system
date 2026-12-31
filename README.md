@@ -12,16 +12,17 @@ built with Python, pandas, scikit-learn, and Streamlit.
 
 ## Results
 
-Random 80/20 split per user, 100 sampled users, relevant = rating >= 4.
+60/20/20 random split per user, 100 sampled users, relevant = rating >= 4.
+CF settings (50 neighbors, min 10 votes) were chosen on the validation split.
 
 | Model | Precision@10 | Recall@10 |
 |---|---|---|
-| Popularity | 0.102 | 0.083 |
-| User-based CF | 0.123 | 0.128 |
+| Popularity | 0.094 | 0.074 |
+| User-based CF | 0.110 | 0.119 |
 
 ## Limitations
 
-- CF settings were tuned on the test split, so results are optimistic.
+- Results come from a single random split, not a temporal one.
 - Content similarity uses genres only.
 
 ## Setup
